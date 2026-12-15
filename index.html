@@ -1,0 +1,84 @@
+<html> 
+    <head>
+        <title>Learning Tables</title>
+        <style>
+            body{background-color:#FEFBEA;font-family:Poppins, sans-serif;color:white}
+            button{background-color:#16a34a; border:none; border-radius:50px; padding:12px 24px; font-family:"Poppins", sans-serif; font-size:24px; color:white}
+            .button{display:flex; gap:10px;justify-content:center; align-items:center; width:60%; background-color: rgba(0,0,0,0.1); border:none; border-radius:50px; padding:10px 10px;}
+            .button button{flex:1; border-radius:50px}
+            .divRow{width:100%; display:flex; gap:10px; border:none; border-radius:20px; padding: 5px 10px; margin-top:12px}
+            .divBox{background-color:#038743; border:none; border-radius:20px; padding: 5px 10px; margin-top:12px}
+            input{background-color:#014a24; color:white; font-family:"Poppins", sans-serif; font-weight:bold; border:none; border-radius:20px; padding: 5px 10px; margin-top:12px; font-size:6vw; width: 17%}
+            H1, h2, h3, p{margin:5px}
+            h2{font-size: 2.5vw;}
+            p{font-size: 2vw;}
+            .flex1{flex:1}
+            .flex2{flex:2}
+            .Quiz{display:none}
+        </style>
+    </head>
+    <body>
+        <script>
+            let previousMultipliers=[];
+            let quiz=0;
+            let correctAnswer;
+            let stats=0;
+            let questions=0;
+            let timer;
+            let tips=["0","1","2 into any number is just that number doubled","3 into any number is just that number doubled and added to the original","4 into any number is just that number doubled twice","5 into any number is just that number multiplied by 10 and halved","6 into any number is just that number multiplied by 3 and then doubled","7 into any number is just that number multiplied by 5 then added to double its original","8 into any number is just that number doubled three times","9 into any number is just that number multiplied by 10 and then subtracted by the original number","10 into any number is just that number with a zero added to the end","11 into any number is just that number repeated twice (only for single digit numbers)","12 into any number is just that number multiplied by 10 and then added to double the original number"]
+            function changePageTable(n){if(quiz==1){return}; document.querySelectorAll(".number").forEach(element=>{element.textContent=n});for(let x=2; x<=12;x++){document.getElementById(x).style.backgroundColor="#16a34a"};document.getElementById(n).style.backgroundColor="#038743"; document.getElementById("tip").innerHTML=tips[n]; for(let i=1;i<=10;i++){document.getElementById("x"+i).textContent=n*i}}
+            function startQuiz(){quiz=1; stats=0; questions=0; previousMultipliers=[]; document.getElementById("results").style.display="none"; document.getElementById("que").style.display="block"; document.getElementById("row1").style.display="none"; let element=document.getElementById("startQuiz"); element.textContent="End Quiz"; element.style.backgroundColor="#FF0039"; element.setAttribute("onclick","endQuiz()"); element.style.border="5px solid white"; document.getElementsByClassName("Quiz")[0].style.display="block"; nextQuestion()}
+            function QuizQuestion(n){if(previousMultipliers.length>=9){previousMultipliers=[]}; let multiplier=Math.floor(Math.random()*9)+2; while(previousMultipliers.includes(multiplier)){multiplier=Math.floor(Math.random()*9)+2}; previousMultipliers.push(multiplier); document.getElementById("multiplier").textContent=multiplier; correctAnswer=n*multiplier}
+            function CheckAnswer(answer){if(quiz!=1 || document.getElementById("answer").disabled || Number.isNaN(answer)){return}; document.getElementById("answer").disabled=true; if(answer==correctAnswer){document.getElementById("answer").style.backgroundColor="#42B211"; stats=stats+1} else{document.getElementById("answer").style.backgroundColor="#FF0039"}; questions=questions+1; timer=setTimeout(()=>{nextQuestion()},1000)}
+            function nextQuestion(){if(quiz==1){let n=Number(document.querySelector(".number").textContent); document.getElementById("answer").style.backgroundColor="#014A24"; document.getElementById("answer").value=""; document.getElementById("answer").disabled=false; QuizQuestion(n)}; document.getElementById("answer").focus();}
+            function endQuiz(){quiz=0; clearTimeout(timer); let q=stats+"/"+questions+" - "; if(questions==0){q+="No questions answered!"} else if(stats/questions>=0.95){q+="Excellent work!"} else if(stats/questions>=0.8){q+="Good job!"} else if(stats/questions>=0.5){q+="Keep practicing!"} else{q+="Don't give up!"}; document.getElementById("que").style.display="none"; document.getElementById("results").textContent=q; document.getElementById("results").style.display="block"; document.getElementById("startQuiz").textContent="Home"; document.getElementById("startQuiz").style.backgroundColor="#163020"; document.getElementById("startQuiz").setAttribute("onclick","home()"); document.getElementById("startQuiz").style.border="none"}
+            function home(){document.getElementById("Quiz").style.display="none"; quiz=0; document.getElementById("row1").style.display="flex"; document.getElementById("startQuiz").textContent="Start Quiz"; document.getElementById("startQuiz").style.backgroundColor="#163020"; document.getElementById("startQuiz").setAttribute("onclick","startQuiz()"); document.getElementById("startQuiz").style.border="none"}
+        </script>
+        <h1 style="color:#014a24; font-size:6vw; margin-bottom:15px">Learn Your Tables</h1>
+        <center>
+        <div class="button">
+            <button onclick="changePageTable(2)" id="2">2</button>
+            <button onclick="changePageTable(3)" id="3">3</button>
+            <button onclick="changePageTable(4)" id="4">4</button>
+            <button onclick="changePageTable(5)" id="5">5</button>
+            <button onclick="changePageTable(6)" id="6">6</button>
+            <button onclick="changePageTable(7)" id="7">7</button>
+            <button onclick="changePageTable(8)" id="8">8</button>
+            <button onclick="changePageTable(9)" id="9">9</button>
+            <button onclick="changePageTable(10)" id="10">10</button>
+            <button onclick="changePageTable(11)" id="11">11</button>
+            <button onclick="changePageTable(12)" id="12">12</button>
+        </div>
+        </center>
+        <br>
+        <div class="divRow" style="flex:1" id="row1">
+            <div class="divBox flex2" id="timesBox">
+                <h2 style="font-size:2.5vw">The <span class="number">2</span> Times Table</h2>
+                <br>
+                <center>
+                <p style="font-size:2vw"><span class="number">2</span> x 1 = <b id="x1">2</b>  &nbsp; &nbsp; <span class="number">2</span> x 2 = <b id="x2">4</b> &nbsp;&nbsp;  <span class="number">2</span> x 3 = <b id="x3">6</b>  &nbsp;&nbsp; <span class="number">2</span> x 4 = <b id="x4">8</b> &nbsp;&nbsp;  <span class="number">2</span> x 5 = <b id="x5">10</b> <br><span class="number">2</span> x 6 = <b id="x6">12</b>  &nbsp;&nbsp; <span class="number">2</span> x 7 = <b id="x7">14</b>  &nbsp;&nbsp; <span class="number">2</span> x 8 = <b id="x8">16</b>   &nbsp;&nbsp;<span class="number">2</span> x 9 = <b id="x9">18</b>  &nbsp;&nbsp; <span class="number">2</span> x 10 = <b id="x10">20</b></p>
+                </center>
+            </div>
+            <div class="divBox flex1" id="tipBox">
+                <h2>Tip</h2>
+                <p id="tip">2 into any number is just that number <b>doubled</b></p>
+            </div>
+        </div>
+        <div class="divRow" style="flex:1" id="row2">
+            <div class="divBox flex1">
+                <center>
+                <h2 style="font-size:4vw">Quiz Time</h2>
+                <div class="Quiz" id="Quiz">
+                <br>
+                <h1 style="font-size:6vw" id="que"><span class="number">2</span> × <span id="multiplier">1</span> = <input type="number" id="answer" onkeydown="if(event.key==='Enter'){CheckAnswer(document.getElementById('answer').valueAsNumber)}"></h1>
+                <h1 id="results" style="font-size:4vw; display:none"></h1>
+                </div>
+                <br>
+                <button style="background-color:#163020;" onclick="startQuiz()" id="startQuiz">Start Quiz</button>
+                <br>
+                <i><p style="font-size:1.5vw">Test your knowledge of the <span class="number">2</span> times table!</p></i>
+                </center>
+            </div>
+        </div>
+    </body>
+    </html>
